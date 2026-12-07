@@ -130,7 +130,7 @@
         </div>
         <!-- END: TOP AREA -->
         <!-- LEFT AREA: Primary Dashboard Stats & Tables -->
-        <div class="col-xl-9 col-lg-8">
+        <div class="col-12">
             <!-- START: Details Area (Transactions + Performance Charts) -->
             <div class="row g-4">
                 <!-- Column: Revenue Chart (Full Width / Wider) -->
@@ -157,11 +157,15 @@
                         <div id="revenue-chart"></div>
                     </div>
                 </div>
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="row g-4">
                 <!-- Column: Transaction List -->
-                <div class="col-md-7 d-flex flex-column">
+                <div class="col-md-6 d-flex flex-column">
                     <div class="card h-100 flex-grow-1">
                         <div class="card-header">
-                            <h2 class="card-title">Transaction</h2>
+                            <h2 class="card-title">Recent Transactions</h2>
                             <div class="dropdown">
                                 <button class="card-more-btn"
                                         type="button"
@@ -173,10 +177,7 @@
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end dropdown-menu-custom">
                                     <li>
-                                        <a class="dropdown-item" href="#"><i class="bi bi-funnel"></i> Filter Status</a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item" href="#"><i class="bi bi-file-earmark-arrow-down"></i> Export CSV</a>
+                                        <a class="dropdown-item" href="#"><i class="bi bi-eye"></i> View All</a>
                                     </li>
                                 </ul>
                             </div>
@@ -226,11 +227,11 @@
                         </div>
                     </div>
                 </div>
-                <!-- Column: Product Overview Progress -->
-                <div class="col-md-5 d-flex flex-column">
+                <!-- Column: Budget Spend -->
+                <div class="col-md-6 d-flex flex-column">
                     <div class="card h-100 flex-grow-1">
                         <div class="card-header">
-                            <h2 class="card-title">Product Overview</h2>
+                            <h2 class="card-title">Budget Spend</h2>
                             <div class="dropdown">
                                 <button class="card-more-btn"
                                         type="button"
@@ -242,10 +243,7 @@
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end dropdown-menu-custom">
                                     <li>
-                                        <a class="dropdown-item" href="#"><i class="bi bi-plus-lg"></i> Add Product</a>
-                                    </li>
-                                    <li>
-                                        <a class="dropdown-item" href="#"><i class="bi bi-gear"></i> Manage</a>
+                                        <a class="dropdown-item" href="#"><i class="bi bi-eye"></i> View All</a>
                                     </li>
                                 </ul>
                             </div>
@@ -339,51 +337,6 @@
             </div>
             <!-- END: Details Area -->
         </div>
-        <!-- RIGHT AREA: Performance Details Sidebar Panel -->
-        <div class="col-xl-3 col-lg-4">
-            <div class="right-panel-wrapper d-flex flex-column gap-4 h-100">
-                <!-- Performance Donut Chart card -->
-                <div class="card flex-grow-1 d-flex flex-column justify-content-between mb-0">
-                    <div class="card-header mb-1">
-                        <h2 class="card-title">Total View Performance</h2>
-                    </div>
-                    <div id="views-chart"></div>
-                    <!-- Custom Legends below the chart -->
-                    <div class="chart-legends-container">
-                        <div class="chart-legend-item">
-                            <span class="legend-dot bg-lime-accent"></span>
-                            <span class="text-muted-green">View Count</span>
-                        </div>
-                        <div class="chart-legend-item">
-                            <span class="legend-dot bg-forest-medium"></span>
-                            <span class="text-muted-green">Percentage</span>
-                        </div>
-                        <div class="chart-legend-item">
-                            <span class="legend-dot bg-brand-orange"></span>
-                            <span class="text-muted-green">Sales</span>
-                        </div>
-                    </div>
-                </div>
-                <!-- Level Up Promotion CTA banner -->
-                <div class="promo-banner-card">
-                    <!-- Inline SVG geometric decoration (Lime green 6-pointed star/asterisk with rounded caps) -->
-                    <svg class="promo-banner-bg-shape"
-                         viewBox="0 0 100 100"
-                         fill="none"
-                         xmlns="http://www.w3.org/2000/svg">
-                        <g transform="translate(50,50)">
-                        <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" />
-                        <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" transform="rotate(60)" />
-                        <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" transform="rotate(120)" />
-                        </g>
-                    </svg>
-                    <h3 class="promo-title">Level up your sales managing to the next level.</h3>
-                    <p class="promo-desc">An easy way to manage sales with care and precision.</p>
-                    <button class="btn-promo" id="btn-promo-action">Check the updates now</button>
-                </div>
-            </div>
-        </div>
-        <!-- END: RIGHT AREA -->
     </div>
     <!-- END: Main Layout Grid -->
 {% endblock content %}

@@ -18,9 +18,12 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
-from finance.views import dashboard
+from finance.urls import urlpatterns as finance_urls
+from transactions.urls import urlpatterns as transactions_urls
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("", dashboard, name="dashboard"),
 ]
+
+for urlpattern in [finance_urls, transactions_urls]:
+    urlpatterns += urlpattern
