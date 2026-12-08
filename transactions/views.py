@@ -15,7 +15,7 @@ def transactions_view(request):
         {
             "id": 2,
             "description": "Grocery Shopping",
-            "amount": 150.75,
+            "amount": 500.00,
             "transaction_date": "2024-06-28",
             "account_receiving": "N/A",
             "account_sending": "Mobile Money",
@@ -23,7 +23,7 @@ def transactions_view(request):
         {
             "id": 3,
             "description": "Transfer to Savings",
-            "amount": 200.00,
+            "amount": 4500.00,
             "transaction_date": "2024-06-25",
             "account_receiving": "Savings Account",
             "account_sending": "Bank",
