@@ -1,4 +1,5 @@
 {% load static %}
+{% load crispy_forms_tags %}
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -28,7 +29,7 @@
          ========================================== -->
         <div class="sidebar-wrapper" id="sidebar">
             <!-- Brand Logo / Identity -->
-            <a href="#" class="sidebar-brand">
+            <a href="{% url 'dashboard' %}" class="sidebar-brand">
                 <i class="bi bi-wallet"></i>
                 <span>Finance Tracker</span>
             </a>
@@ -108,36 +109,47 @@
                             aria-label="Toggle Navigation">
                         <i class="bi bi-list"></i>
                     </button>
-                    <!-- Quick Actions Dropdown -->
-                    <div class="dropdown ms-2">
-                        <button class="btn-quick-action dropdown-toggle"
-                                type="button"
-                                data-bs-toggle="dropdown"
-                                aria-expanded="false"
-                                id="quick-actions-dropdown">
-                            <i class="bi bi-plus-lg"></i>
-                            <span>Create</span>
-                        </button>
-                        <ul class="dropdown-menu dropdown-menu-quick-action"
-                            aria-labelledby="quick-actions-dropdown">
-                            <li class="dropdown-header">Quick Action Shortcuts</li>
-                            <li>
-                                <a class="dropdown-item" href="#"><i class="bi bi-file-earmark-plus"></i> New Invoice</a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" href="#"><i class="bi bi-person-plus"></i> New User</a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item" href="#"><i class="bi bi-box-seam"></i> New Product</a>
-                            </li>
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <li>
-                                <a class="dropdown-item" href="#"><i class="bi bi-gear"></i> System Settings</a>
-                            </li>
-                        </ul>
-                    </div>
+                    <!-- Create New Dropdown -->
+                    {% if request.resolver_match.url_name != 'dashboard' %}
+                        <div class="dropdown ms-2">
+                            <button class="btn-quick-action dropdown-toggle"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                    id="quick-actions-dropdown">
+                                <i class="bi bi-plus-lg"></i>
+                                <span>Create New</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-quick-action"
+                                aria-labelledby="quick-actions-dropdown">
+                                {% if request.resolver_match.url_name == 'transactions' %}
+                                    <li>
+                                        <a class="dropdown-item"
+                                           href="#"
+                                           data-bs-toggle="modal"
+                                           data-bs-target="#createExpense"><i class="bi bi-arrow-up-right"></i> Expense</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item"
+                                           href="#"
+                                           data-bs-toggle="modal"
+                                           data-bs-target="#createIncome"><i class="bi bi-arrow-down-left"></i> Income</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item"
+                                           href="#"
+                                           data-bs-toggle="modal"
+                                           data-bs-target="#createTransfer"><i class="bi bi-arrow-left-right"></i> Transfer</a>
+                                    </li>
+                                {% else %}
+                                    <li>
+                                        <a class="dropdown-item" href="#">
+                                            <i class="bi bi-file-earmark-plus"></i> Budget Item</a>
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                    {% endif %}
                 </div>
                 <!-- Mid navbar: search pill -->
                 <div class="navbar-search-wrapper">
@@ -223,6 +235,11 @@
         </div>
     </footer>
     <!-- END: Footer Component -->
+    <!-- START: Modal Components -->
+    {% include 'includes/income_creation_modal.html' %}
+    {% include 'includes/expense_creation_modal.html' %}
+    {% include 'includes/transfer_creation_modal.html' %}
+    <!-- END: Modal Components -->
 </div>
 <!-- ==========================================
          END: Main Content Area

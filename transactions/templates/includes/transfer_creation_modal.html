@@ -1,0 +1,35 @@
+{% load crispy_forms_tags %}
+<!-- ===== Create Transfer Modal ===== -->
+<div class="modal fade"
+     id="createTransfer"
+     tabindex="-1"
+     aria-labelledby="createTransferLabel"
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form method="post">
+                <div class="modal-header bg-shamba text-white">
+                    <h5 class="modal-title" id="createTransferLabel">
+                        <i class="bi bi-plus-circle me-2"></i>Record Transfer
+                    </h5>
+                    <button type="button"
+                            class="btn-close btn-close-dark"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    {% csrf_token %}
+                    {{ transfer_form|crispy }}
+                </div>
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn-custom btn-custom-primary"
+                            data-bs-dismiss="modal">Cancel</button>
+                    <button name="transfer_submit"
+                            type="submit"
+                            class="btn-custom btn-custom-secondary">Save Transfer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

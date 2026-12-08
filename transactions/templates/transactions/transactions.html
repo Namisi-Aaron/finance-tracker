@@ -86,7 +86,7 @@
                                         <td>{{ transaction.id }}</td>
                                         <td>{{ transaction.description }}</td>
                                         <td>
-                                            <span class="badge-table success">KES {{ transaction.amount|floatformat:2 }}</span>
+                                            <span class="badge-table {% if transaction.category == 'Income' %}success{% elif transaction.category == 'Expense' %}failed{% else %}pending{% endif %}">KES {{ transaction.amount|floatformat:2 }}</span>
                                         </td>
                                         <td>{{ transaction.transaction_date }}</td>
                                         <td>{{ transaction.account_receiving }}</td>
