@@ -49,7 +49,10 @@
                             </a>
                         </li>
                         <li class="sidebar-menu-item">
-                            <a href="#" class="sidebar-menu-link" id="menu-budgets" title="Budgets">
+                            <a href="{% url 'budgets' %}"
+                               class="sidebar-menu-link {% if request.resolver_match.url_name in 'budgets,budget_detail' %}active{% endif %}"
+                               id="menu-budgets"
+                               title="Budgets">
                                 <i class="bi bi-pie-chart-fill"></i>
                                 <span>Budgets</span>
                             </a>

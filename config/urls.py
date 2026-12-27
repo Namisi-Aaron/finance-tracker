@@ -18,6 +18,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
+from budgets.urls import urlpatterns as budgets_urls
 from finance.urls import urlpatterns as finance_urls
 from transactions.urls import urlpatterns as transactions_urls
 
@@ -25,5 +26,5 @@ urlpatterns = [
     path("admin/", admin.site.urls),
 ]
 
-for urlpattern in [finance_urls, transactions_urls]:
+for urlpattern in [finance_urls, transactions_urls, budgets_urls]:
     urlpatterns += urlpattern

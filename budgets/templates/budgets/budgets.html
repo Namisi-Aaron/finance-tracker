@@ -1,0 +1,130 @@
+{% extends 'finance/base.html' %}
+{% load static %}
+{% block content %}
+    <!-- START: Page Header Banner -->
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Budgets</h1>
+            <p class="page-subtitle">View and manage your budgets here.</p>
+        </div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item">
+                    <a href="{% url 'dashboard' %}"
+                       class="text-decoration-none text-muted-green">Home</a>
+                </li>
+                <li class="breadcrumb-item active text-main" aria-current="page">Budgets</li>
+            </ol>
+        </nav>
+    </div>
+    <!-- END: Page Header Banner -->
+    <!-- START: Budgets Table -->
+    <div class="row g-4 mb-4">
+        <!-- Column 1: Recent Transactions -->
+        <div class="col-12">
+            <div class="card border-light shadow-sm p-4 h-100">
+                <h5 class="card-title mb-4">All Budgets</h5>
+                <!-- Budgets Table -->
+                <!-- START: Basic Table Card Container -->
+                <div class="table-card-custom">
+                    <!-- Header Controls -->
+                    <div class="table-header-control">
+                        <!-- Search bar -->
+                        <div class="table-search-box">
+                            <i class="bi bi-search table-search-icon"></i>
+                            <input type="text"
+                                   class="table-search-input"
+                                   placeholder="Search budgets by name...">
+                        </div>
+                        <!-- Action buttons / Filter options -->
+                        <div class="table-filter-group">
+                            <div class="dropdown">
+                                <button class="btn-table-action dropdown-toggle"
+                                        type="button"
+                                        id="dropdownFilterStatus"
+                                        data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+                                    <i class="bi bi-funnel"></i> Category Filter
+                                </button>
+                                <ul class="dropdown-menu" aria-labelledby="dropdownFilterStatus">
+                                    <li>
+                                        <a class="dropdown-item" href="#">All Categories</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="#">Income</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="#">Expense</a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="#">Transfer</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <button class="btn-table-action" type="button">
+                                <i class="bi bi-file-earmark-arrow-down"></i> Export
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Responsive Table Wrapper -->
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Name</th>
+                                    <th>Planned Income</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for budget in budgets %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ budget.month }} {{ budget.year }}</td>
+                                        <td>KES {{ budget.planned_income|floatformat }}</td>
+                                        <td>
+                                            <span class="badge-table {% if budget.status == 'active' %}success{% elif budget.status == 'closed' %}failed{% else %}pending{% endif %}">{{ budget.status }}</span>
+                                        </td>
+                                        <td>
+                                            <a href="{% url 'budget_detail' budget.id %}"
+                                               class="table-btn-action"
+                                               title="View row"><i class="bi bi-eye"></i></a>
+                                            <a href="#" class="table-btn-action delete" title="Delete row"><i class="bi bi-trash"></i></a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Footer Controls / Pagination -->
+                    <div class="table-footer-control">
+                        <span class="table-pagination-info">Showing 1 to 10 of 50 entries</span>
+                        <nav aria-label="Page navigation">
+                            <ul class="pagination mb-0 gap-1">
+                                <li class="page-item disabled">
+                                    <a class="page-link border-0" href="#"><i class="bi bi-chevron-left"></i></a>
+                                </li>
+                                <li class="page-item active">
+                                    <a class="page-link border-0" href="#">1</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link border-0" href="#">2</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link border-0" href="#">3</a>
+                                </li>
+                                <li class="page-item">
+                                    <a class="page-link border-0" href="#"><i class="bi bi-chevron-right"></i></a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+                <!-- END: Basic Table Card Container -->
+            </div>
+        </div>
+    </div>
+    <!-- END: Form Component Row Grid Layout -->
+{% endblock content %}
