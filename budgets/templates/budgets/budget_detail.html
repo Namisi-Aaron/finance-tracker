@@ -180,13 +180,18 @@
                             <div class="progress-container">
                                 <div class="progress-label-row">
                                     <span class="progress-label">{{ item.name }} - Ksh. {{ item.planned_amount }}</span>
-                                    <span class="progress-value">Ksh. {{ item.display_amount }}
-                                        {% if item.amount_saved < 0 %}
-                                            overspent
-                                        {% else %}
-                                            saved
-                                        {% endif %}
-                                    </span>
+                                    {% if item.planned_amount == 0 and item.spent_amount > 0 %}
+                                        <span class="progress-value">Ksh. {{ item.display_amount|floatformat }} unbudgeted</span>
+                                    {% else %}
+                                        <span class="progress-value">
+                                            Ksh. {{ item.display_amount|floatformat }}
+                                            {% if item.amount_saved < 0 %}
+                                                overspent
+                                            {% else %}
+                                                saved
+                                            {% endif %}
+                                        </span>
+                                    {% endif %}
                                 </div>
                                 <div class="progress"
                                      role="progressbar"
@@ -194,7 +199,7 @@
                                      aria-valuenow="{{ item.progress }}"
                                      aria-valuemin="0"
                                      aria-valuemax="100">
-                                    <div class="progress-bar {% if item.amount_saved < 0 %} bg-brand-orange {% elif item.amount_saved == 0 %} bg-forest-medium {% else %} bg-lime-accent {% endif %}"
+                                    <div class="progress-bar {% if item.planned_amount == 0 %} bg-brand-danger {% elif item.amount_saved < 0 %} bg-brand-orange {% elif item.amount_saved == 0 %} bg-forest-medium {% else %} bg-lime-accent {% endif %}"
                                          style="width: {{ item.progress }}%"></div>
                                 </div>
                             </div>

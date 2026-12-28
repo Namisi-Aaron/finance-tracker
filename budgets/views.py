@@ -51,6 +51,15 @@ def budget_detail_view(request, budget_id):
 
     budget_items = [
         {
+            "id": 5,
+            "name": "House Shopping",
+            "planned_amount": 2600,
+            "spent_amount": 3000,
+            "amount_saved": -400,
+            "display_amount": abs(-400),
+            "progress": min((3000 / 2600) * 100, 100) if 2600 > 0 else 100,
+        },
+        {
             "id": 1,
             "name": "Office Chair",
             "planned_amount": 7500,
@@ -66,7 +75,7 @@ def budget_detail_view(request, budget_id):
             "spent_amount": 15000,
             "amount_saved": 0,
             "display_amount": abs(0),
-            "progress": min((15000 / 15000) * 100, 100),
+            "progress": min((15000 / 15000) * 100, 100) if 15000 > 0 else 100,
         },
         {
             "id": 3,
@@ -75,7 +84,16 @@ def budget_detail_view(request, budget_id):
             "spent_amount": 4000,
             "amount_saved": -1000,
             "display_amount": abs(-1000),
-            "progress": min((4000 / 3000) * 100, 100),
+            "progress": min((4000 / 3000) * 100, 100) if 3000 > 0 else 100,
+        },
+        {
+            "id": 4,
+            "name": "Concert Tickets (SolFest)",
+            "planned_amount": 0,
+            "spent_amount": 5000,
+            "amount_saved": -5000,
+            "display_amount": abs(-5000),
+            "progress": min((5000 / 0) * 100, 100) if 0 > 0 else 100,
         },
     ]
 
@@ -88,15 +106,6 @@ def budget_detail_view(request, budget_id):
             "amount": 7000,
             "date": "Nov 14, 2026",
             "time": "10:30 AM",
-        },
-        {
-            "id": 2,
-            "budget_item_id": 2,
-            "category": "expense",
-            "description": "Grocery Shopping",
-            "amount": 15000,
-            "date": "Nov 10, 2026",
-            "time": "3:45 PM",
         },
         {
             "id": 3,

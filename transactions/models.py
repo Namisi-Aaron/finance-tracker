@@ -1,5 +1,6 @@
 from django.db import models
 
+from budgets.models import Budget, BudgetItem
 from config import settings
 
 
@@ -21,6 +22,20 @@ class TransactionCategory(models.Model):
 
 class Transaction(models.Model):
     category = models.ForeignKey(TransactionCategory, on_delete=models.CASCADE)
+    budget_id = models.ForeignKey(
+        Budget,
+        on_delete=models.CASCADE,
+        related_name="transactions",
+        blank=True,
+        null=True,
+    )
+    budget_item_id = models.ForeignKey(
+        BudgetItem,
+        on_delete=models.CASCADE,
+        related_name="transactions",
+        blank=True,
+        null=True,
+    )
     account_recieving = models.ForeignKey(
         "finance.FinancialAccount",
         on_delete=models.CASCADE,

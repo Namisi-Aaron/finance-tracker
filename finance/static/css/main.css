@@ -1175,6 +1175,10 @@ body.sidebar-minimized .sidebar-profile {
     background-color: var(--sys-orange);
 }
 
+.bg-brand-danger {
+    background-color: var(--sys-red);
+}
+
 /* ---------------------------------------------------------------------
    11. Right Panel Component & Layout
 --------------------------------------------------------------------- */
