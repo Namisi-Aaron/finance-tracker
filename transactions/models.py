@@ -14,7 +14,7 @@ class TransactionCategory(models.Model):
             ("transfer", "Transfer"),
         ],
     )
-    description = models.TextField(blank=True, null=True)
+    description = models.TextField(max_length=120, blank=True, null=True)
 
     def __str__(self):
         return self.name
@@ -26,8 +26,6 @@ class Transaction(models.Model):
         Budget,
         on_delete=models.CASCADE,
         related_name="transactions",
-        blank=True,
-        null=True,
     )
     budget_item_id = models.ForeignKey(
         BudgetItem,

@@ -3,6 +3,8 @@ import calendar
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 
+from .forms import BudgetForm, BudgetItemForm
+
 
 @login_required
 def budgets_view(request):
@@ -30,9 +32,21 @@ def budgets_view(request):
         },
     ]
 
+    if request.method == "POST":
+        if "budget_submit" in request.POST:
+            budget_form = BudgetForm(request.POST)
+            if budget_form.is_valid():
+                budget_form.save()
+
+        if "budget_item_submit" in request.POST:
+            budget_item_form = BudgetItemForm(request.POST)
+            if budget_item_form.is_valid():
+                budget_item_form.save()
+
     context = {
         "title": "Budgets",
         "budgets": budgets,
+        "budget_form": BudgetForm(),
     }
 
     return render(request, "budgets/budgets.html", context)
@@ -136,11 +150,19 @@ def budget_detail_view(request, budget_id):
         },
     ]
 
+    if request.method == "POST":
+
+        if "budget_item_submit" in request.POST:
+            budget_item_form = BudgetItemForm(request.POST)
+            if budget_item_form.is_valid():
+                budget_item_form.save()
+
     context = {
         "title": f"Budget Details - {budget['month']} {budget['year']}",
         "budget": budget,
         "budget_items": budget_items,
         "transactions": transactions,
+        "budget_item_form": BudgetItemForm(),
     }
 
     return render(request, "budgets/budget_detail.html", context)

@@ -1,0 +1,35 @@
+{% load crispy_forms_tags %}
+<!-- ===== Create Budget Modal ===== -->
+<div class="modal fade"
+     id="createBudget"
+     tabindex="-1"
+     aria-labelledby="createBudgetLabel"
+     aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form method="post">
+                <div class="modal-header bg-shamba text-white">
+                    <h5 class="modal-title" id="createBudgetLabel">
+                        <i class="bi bi-plus-circle me-2"></i>Create Budget
+                    </h5>
+                    <button type="button"
+                            class="btn-close btn-close-dark"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    {% csrf_token %}
+                    {{ budget_form|crispy }}
+                </div>
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn-custom btn-custom-primary"
+                            data-bs-dismiss="modal">Cancel</button>
+                    <button name="budget_submit"
+                            type="submit"
+                            class="btn-custom btn-custom-secondary">Save Budget</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -78,17 +78,6 @@
                     </ul>
                 </div>
             </div>
-            <!-- Sidebar Profile Card (Dynamic Footer) -->
-            <div class="sidebar-profile">
-                <img src="{% static 'images/avatar.png' %}"
-                     alt="Administrator"
-                     class="sidebar-profile-img"
-                     onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop'">
-                <div class="sidebar-profile-info">
-                    <div class="sidebar-profile-name">Administrator</div>
-                    <div class="sidebar-profile-email">admin@email.com</div>
-                </div>
-            </div>
         </div>
         <!-- ==========================================
          END: Sidebar Component
@@ -144,6 +133,20 @@
                                            data-bs-toggle="modal"
                                            data-bs-target="#createTransfer"><i class="bi bi-arrow-left-right"></i> Transfer</a>
                                     </li>
+                                {% elif request.resolver_match.url_name == 'budgets' %}
+                                    <li>
+                                        <a class="dropdown-item"
+                                           href="#"
+                                           data-bs-toggle="modal"
+                                           data-bs-target="#createBudget"><i class="bi bi-receipt"></i> Budget</a>
+                                    </li>
+                                {% elif request.resolver_match.url_name == 'budget_detail' %}
+                                    <li>
+                                        <a class="dropdown-item"
+                                           href="#"
+                                           data-bs-toggle="modal"
+                                           data-bs-target="#createBudgetItem"><i class="bi bi-file-earmark-plus"></i> Budget Item</a>
+                                    </li>
                                 {% else %}
                                     <li>
                                         <a class="dropdown-item" href="#">
@@ -182,7 +185,7 @@
                             <img src="{% static 'images/avatar.png' %}"
                                  alt="Profile Image"
                                  class="navbar-profile-img">
-                            <span class="navbar-profile-name d-none d-md-inline">Administrator</span>
+                            <span class="navbar-profile-name d-none d-md-inline">{{ user.get_full_name|default:user.username }}</span>
                             <i class="bi bi-chevron-down navbar-profile-caret"></i>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile"
@@ -242,6 +245,8 @@
     {% include 'includes/income_creation_modal.html' %}
     {% include 'includes/expense_creation_modal.html' %}
     {% include 'includes/transfer_creation_modal.html' %}
+    {% include 'includes/budget_creation_modal.html' %}
+    {% include 'includes/budget_item_creation_modal.html' %}
     <!-- END: Modal Components -->
 </div>
 <!-- ==========================================
